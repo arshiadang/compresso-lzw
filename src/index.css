@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Light neobrutalism palette ──────────────── */
+  --color-base: #f5f0e8;
+  --color-surface: #ffffff;
+  --color-card: #ffffff;
+  --color-elevated: #f0ebe3;
+  --color-border: #222222;
+  --color-border-strong: #111111;
+
+  /* ── Accent: Indigo + Coral ──────────────────── */
+  --color-primary: #6c5ce7;
+  --color-primary-dim: rgba(108, 92, 231, 0.08);
+  --color-primary-medium: rgba(108, 92, 231, 0.18);
+
+  --color-secondary: #ff6b6b;
+  --color-secondary-dim: rgba(255, 107, 107, 0.08);
+  --color-secondary-medium: rgba(255, 107, 107, 0.18);
+
+  --color-success: #00b894;
+  --color-warning: #fdcb6e;
+  --color-danger: #d63031;
+
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #555555;
+  --color-text-muted: #999999;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ── Base ─────────────────────────────────────── */
+html {
+  background-color: var(--color-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-base);
+}
+
+/* ── Crosshatch pattern ───────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      rgba(0,0,0,0.04) 39px,
+      rgba(0,0,0,0.04) 40px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 39px,
+      rgba(0,0,0,0.04) 39px,
+      rgba(0,0,0,0.04) 40px
+    );
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Scrollbar ────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-elevated);
+  border-left: 2px solid var(--color-border);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+}
+
+/* ── Animations ───────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 5px 5px 0px var(--color-border); }
+  50%      { box-shadow: 5px 5px 0px var(--color-primary); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes bounceIn {
+  0%   { transform: scale(0.8); opacity: 0; }
+  60%  { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.35s ease-out both;
+}
+.animate-pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+.animate-slide-in {
+  animation: slideIn 0.25s ease-out both;
+}
+.animate-bounce-in {
+  animation: bounceIn 0.3s ease-out both;
+}
+
+/* ── Range slider ─────────────────────────────── */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: var(--color-elevated);
+  border: 2px solid var(--color-border);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  background: var(--color-primary);
+  border: 3px solid var(--color-border);
+  box-shadow: 2px 2px 0px var(--color-border);
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: var(--color-primary);
+  border: 3px solid var(--color-border);
+  box-shadow: 2px 2px 0px var(--color-border);
+  cursor: pointer;
+  border-radius: 0;
+}
+
+/* ── Selection ────────────────────────────────── */
+::selection {
+  background: var(--color-primary);
+  color: white;
+}
